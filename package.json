@@ -1,0 +1,43 @@
+{
+  "name": "pcbang-management",
+  "version": "11.0.4",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "kr.pcbang.management",
+    "productName": "PCbang Management",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "misoya719",
+        "repo": "pcbang-management"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "artifactName": "PCbang-Management-Setup-${version}.${ext}"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  }
+}
