@@ -1,6 +1,6 @@
 {
   "name": "pcbang-management",
-  "version": "11.0.7",
+  "version": "11.0.8",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
