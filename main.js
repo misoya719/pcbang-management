@@ -9,6 +9,8 @@ app.whenReady().then(()=>{
  const dir=path.join(app.getPath('appData'),'PCbangManagement');fs.mkdirSync(dir,{recursive:true});
  db=new DatabaseSync(path.join(dir,'records.sqlite'));db.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY,v TEXT NOT NULL)');
  ipcMain.on('install-update',()=>{if(app.isPackaged)autoUpdater.quitAndInstall(false,true)});
+ ipcMain.on('focus-window',()=>{if(win&&!win.isDestroyed()){win.focus();win.webContents.focus()}});
+ ipcMain.on('confirm',(e,message)=>{e.returnValue=dialog.showMessageBoxSync(win,{type:'question',message:String(message),buttons:['취소','확인'],defaultId:1,cancelId:0})===1;setTimeout(()=>{if(win&&!win.isDestroyed()){win.focus();win.webContents.focus()}},0)});
  ipcMain.on('version',e=>{e.returnValue=app.getVersion()});
  ipcMain.on('check-update',()=>{if(app.isPackaged)autoUpdater.checkForUpdates().catch(err=>status('업데이트 오류: '+err.message));else status('개발 모드')});
  function status(msg){if(win&&!win.isDestroyed())win.webContents.send('update-status',msg)}
